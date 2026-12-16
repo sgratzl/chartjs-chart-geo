@@ -122,24 +122,30 @@ function computeLegendPosition(
   const margin = computeLegendMargin(legend);
 
   if (typeof pos === 'string') {
+    const left = chartArea.left + margin.left;
+    const top = chartArea.top + margin.top;
+    const right = chartArea.right - w - margin.right;
+    const bottom = chartArea.bottom - h - margin.bottom;
+    const centerX = (chartArea.left + chartArea.right - w) / 2;
+    const centerY = (chartArea.top + chartArea.bottom - h) / 2;
+
     switch (pos) {
       case 'top-left':
-        return [margin.left, margin.top];
+        return [left, top];
       case 'top':
-        return [(chartArea.right - w) / 2, margin.top];
+        return [centerX, top];
       case 'left':
-        return [margin.left, (chartArea.bottom - h) / 2];
+        return [left, centerY];
       case 'top-right':
-        return [chartArea.right - w - margin.right, margin.top];
+        return [right, top];
       case 'bottom-right':
-        return [chartArea.right - w - margin.right, chartArea.bottom - h - margin.bottom];
+        return [right, bottom];
       case 'bottom':
-        return [(chartArea.right - w) / 2, chartArea.bottom - h - margin.bottom];
+        return [centerX, bottom];
       case 'bottom-left':
-        return [margin.left, chartArea.bottom - h - margin.bottom];
+        return [left, bottom];
       default:
-        // right
-        return [chartArea.right - w - margin.right, (chartArea.bottom - h) / 2];
+        return [right, centerY];
     }
   }
   return [pos.x, pos.y];
@@ -198,6 +204,8 @@ export class LegendScale<O extends ILegendScaleOptions & LinearScaleOptions> ext
     const w = Math.min(cw, factor(isHor ? l.length : l.width, cw)) - (!isHor ? l.indicatorWidth : 0);
     const h = Math.min(ch, factor(!isHor ? l.length : l.width, ch)) - (isHor ? l.indicatorWidth : 0);
     this.legendSize = { w, h };
+    this.left = 0;
+    this.top = 0;
     this.bottom = h;
     this.height = h;
     this.right = w;
